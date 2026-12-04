@@ -94,7 +94,7 @@ func (bot SlackBot) updateStatus(knockEvent KnockEvent) {
 
 	text := ""
 	if knockEvent.Event == "ACKNOWLEDGE" {
-		text = fmt.Sprintf("This request was answered 🟢!\nUser: %s\nLocation: %s", knockEvent.Name, knockEvent.Location)
+		text = fmt.Sprintf("This request was answered 🟢!\nUser: %s\nLocation: %s\nAnswered by: %s", knockEvent.Name, knockEvent.Location, knockEvent.Phone)
 	} else if knockEvent.Event == "NEVERMIND" {
 		text = fmt.Sprintf("This request was cancelled 🟡!\nUser: %s\nLocation: %s", knockEvent.Name, knockEvent.Location)
 	} else if knockEvent.Event == "TIMEOUT" {
