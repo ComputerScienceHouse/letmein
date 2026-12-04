@@ -120,6 +120,12 @@ func (knock Knock) createMQTTClient(conn *websocket.Conn, knockEvent *KnockEvent
 		fmt.Printf("/knock Received message \"%s\" from topic \"%s\"\n", msg.Payload(), msg.Topic())
 		// The only use the server has is listening for an ack from a
 		// device.
+		//
+		if msg.Topic() == "letmein2/phone" {
+			knockEvent.Phone = string(msg.Payload())
+			return
+		}
+
 		if msg.Topic() == "letmein2/ack" && string(msg.Payload()) != "nvm" && string(msg.Payload()) != "timeout" {
 			knockEvent.Event = "ACKNOWLEDGE"
 			knockEvent.CurrentTime = 0
@@ -140,6 +146,7 @@ func (knock Knock) createMQTTClient(conn *websocket.Conn, knockEvent *KnockEvent
 		panic(token.Error())
 	}
 
+	mqttSubTopic(client, requestMessageHandler, "letmein2/phone")
 	mqttSubTopic(client, requestMessageHandler, "letmein2/ack")
 	return
 }
@@ -166,6 +173,7 @@ type KnockEvent struct {
 	ShortLocation  string
 	ClientLocation string
 	SlackMessageTS string
+	Phone          string
 }
 
 func (knockEvent *KnockEvent) doCountdown(wsConn *websocket.Conn, mqttClient mqtt.Client, timeout int) {
